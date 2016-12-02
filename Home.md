@@ -1,1 +1,3 @@
-Welcome to the authn wiki!
+Documentation:
+
+* [Server API](https://github.com/keratin/authn/wiki/Server-API)
