@@ -299,7 +299,7 @@ Note that success and failure are indistinguishable to the client. Even the webh
 
 Visibility: Public
 
-`PUT /password` or `PATCH /password`
+`PATCH|PUT /password`
 
 | Params | Type | Notes |
 | ------ | ---- | ----- |
