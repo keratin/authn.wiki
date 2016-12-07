@@ -27,8 +27,8 @@ Example:
 ```json
 {
   "errors": [
-    {"username": "USERNAME_TAKEN"},
-    {"password": "PASSWORD_INSECURE"}
+    {"field": "username", "message": "USERNAME_TAKEN"},
+    {"field": "password", "message": "PASSWORD_INSECURE"}
   ]
 }
 ```
@@ -62,10 +62,10 @@ Visibility: Public
 
     {
       "errors": [
-        {"username": "USERNAME_MISSING"},
-        {"username": "USERNAME_TAKEN"},
-        {"password": "PASSWORD_MISSING"},
-        {"password": "PASSWORD_INSECURE"}
+        {"field": "username", "message": "USERNAME_MISSING"},
+        {"field": "username", "message": "USERNAME_TAKEN"},
+        {"field": "password", "message": "PASSWORD_MISSING"},
+        {"field": "password", "message": "PASSWORD_INSECURE"}
       ]
     }
 
@@ -93,7 +93,7 @@ Visibility: Public
 
     {
       "errors": [
-        {"username": "USERNAME_TAKEN"}
+        {"field": "username", "message": "USERNAME_TAKEN"}
       ]
     }
 
@@ -142,7 +142,7 @@ Visibility: Public
 
     {
       "errors": [
-        {"credentials": "CREDENTIALS_FAILED"}
+        {"field": "credentials", "message": "CREDENTIALS_FAILED"}
       ]
     }
 
@@ -244,10 +244,10 @@ Visibility: Public
 
     {
       "errors": [
-        {"password": "PASSSWORD_MISSING"},
-        {"password": "PASSWORD_INSECURE"},
-        {"token": "TOKEN_INVALID_OR_EXPIRED"},
-        {"account": "ACCOUNT_NOT_FOUND"}
+        {"field": "password", "message": "PASSSWORD_MISSING"},
+        {"field": "password", "message": "PASSWORD_INSECURE"},
+        {"field": "token", "message": "TOKEN_INVALID_OR_EXPIRED"},
+        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
       ]
     }
 
