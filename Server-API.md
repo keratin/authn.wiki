@@ -1,8 +1,31 @@
+* [Visibility](#visibility)
+* [JSON Envelope](#json-envelope)
+* [Endpoints](#endpoints)
+  * Accounts
+    * [Signup](#signup)
+    * [Username Availability](#username-availability)
+    * [Lock Account](lock-account)
+    * [Unlock Account](unlock-account)
+    * [Archive Account](archive-account)
+  * Sessions
+    * [Login](login)
+    * [Refresh Session](refresh-session)
+    * [Logout](logout)
+  * Passwords
+    * [Request Password Reset](request-password-reset)
+    * [Change Password](change-password)
+  * Other
+    * [Service Configuration](service-configuration)
+    * [JSON Web Keys](json-web-keys)
+    * [Service Stats](service-stats)
+
 # Visibility
 
 AuthN exposes both **public** and **private** endpoints.
 
-**Public** endpoints are intended to receive traffic directly from a client, although you may certainly route that traffic through a gateway if you prefer. These endpoints rely on trusted HTTP Referer headers to prevent CSRF attacks. The Referer header was found to exist for [99.9% of users over HTTPS](http://seclab.stanford.edu/websec/csrf/csrf.pdf) (which you should be using anyway). V1.0 will also include support for a custom `AUTHN-AUDIENCE` header, intended for native clients.
+**Public** endpoints are intended to receive traffic directly from a client, although you may certainly route that traffic through a gateway if you prefer. These endpoints rely on trusted HTTP Referer† headers to prevent CSRF attacks. V1.0 will also include support for a custom `AUTHN-AUDIENCE` header, intended for native clients.
+
+† The Referer header was found to exist for [99.9% of users over HTTPS](http://seclab.stanford.edu/websec/csrf/csrf.pdf) (which you should be using anyway).
 
 **Private** endpoints are intended to receive only traffic from your application's backend. They require HTTP Basic Auth username and password, and should only be accessed over HTTPS (which you should be using anyway).
 
