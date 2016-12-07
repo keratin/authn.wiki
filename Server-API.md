@@ -1,6 +1,6 @@
 * [Visibility](#visibility)
 * [JSON Envelope](#json-envelope)
-* [Endpoints](#endpoints)
+* Endpoints
   * Accounts
     * [Signup](#signup)
     * [Username Availability](#username-availability)
