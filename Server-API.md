@@ -163,6 +163,12 @@ Visibility: Private
 
     404 Not Found
 
+    {
+      "errors": [
+        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
+      ]
+    }
+
 ## Login
 
 Visibility: Public
