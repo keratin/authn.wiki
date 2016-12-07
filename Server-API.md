@@ -97,6 +97,54 @@ Visibility: Public
       ]
     }
 
+## Lock Account
+
+Visibility: Private
+
+`PATCH|PUT /accounts/:id`
+
+| Params | Type | Notes |
+| ------ | ---- | ----- |
+| `id` | integer | available from the JWT `sub` claim |
+
+### Success:
+
+    200 Ok
+
+### Failure:
+
+    404 Not Found
+
+    {
+      "errors": [
+        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
+      ]
+    }
+
+## Unlock Account
+
+Visibility: Private
+
+`PATCH|PUT /accounts/:id`
+
+| Params | Type | Notes |
+| ------ | ---- | ----- |
+| `id` | integer | available from the JWT `sub` claim |
+
+### Success:
+
+    200 Ok
+
+### Failure:
+
+    404 Not Found
+
+    {
+      "errors": [
+        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
+      ]
+    }
+
 ## Archive Account
 
 Visibility: Private
@@ -142,7 +190,8 @@ Visibility: Public
 
     {
       "errors": [
-        {"field": "credentials", "message": "CREDENTIALS_FAILED"}
+        {"field": "credentials", "message": "CREDENTIALS_FAILED"},
+        {"field": "account", "message": "ACCOUNT_LOCKED"}
       ]
     }
 
@@ -247,7 +296,8 @@ Visibility: Public
         {"field": "password", "message": "PASSSWORD_MISSING"},
         {"field": "password", "message": "PASSWORD_INSECURE"},
         {"field": "token", "message": "TOKEN_INVALID_OR_EXPIRED"},
-        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
+        {"field": "account", "message": "ACCOUNT_NOT_FOUND"},
+        {"field": "account", "message": "ACCOUNT_LOCKED"}
       ]
     }
 
