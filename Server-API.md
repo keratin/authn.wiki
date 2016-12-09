@@ -1,3 +1,5 @@
+Updated to: [v0.1.0](https://github.com/keratin/authn/tree/v0.1.0)
+
 * [Visibility](#visibility)
 * [JSON Envelope](#json-envelope)
 * Endpoints
