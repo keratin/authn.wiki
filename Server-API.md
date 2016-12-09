@@ -50,8 +50,8 @@ Example:
 ```json
 {
   "errors": [
-    {"field": "username", "message": "USERNAME_TAKEN"},
-    {"field": "password", "message": "PASSWORD_INSECURE"}
+    {"field": "username", "message": "TAKEN"},
+    {"field": "password", "message": "INSECURE"}
   ]
 }
 ```
@@ -85,12 +85,16 @@ Visibility: Public
 
     {
       "errors": [
-        {"field": "username", "message": "USERNAME_MISSING"},
-        {"field": "username", "message": "USERNAME_TAKEN"},
-        {"field": "password", "message": "PASSWORD_MISSING"},
-        {"field": "password", "message": "PASSWORD_INSECURE"}
+        {"field": "username", "message": "MISSING"},
+        {"field": "username", "message": "FORMAT_INVALID"},
+        {"field": "username", "message": "TAKEN"},
+        {"field": "password", "message": "MISSING"},
+        {"field": "password", "message": "INSECURE"}
       ]
     }
+
+The reason for `FORMAT_INVALID` will depend on whether you've configured AuthN to validate usernames
+as email addresses.
 
 ## Username Availability
 
@@ -116,7 +120,7 @@ Visibility: Public
 
     {
       "errors": [
-        {"field": "username", "message": "USERNAME_TAKEN"}
+        {"field": "username", "message": "TAKEN"}
       ]
     }
 
@@ -140,7 +144,7 @@ Visibility: Private
 
     {
       "errors": [
-        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
+        {"field": "account", "message": "NOT_FOUND"}
       ]
     }
 
@@ -164,7 +168,7 @@ Visibility: Private
 
     {
       "errors": [
-        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
+        {"field": "account", "message": "NOT_FOUND"}
       ]
     }
 
@@ -188,7 +192,7 @@ Visibility: Private
 
     {
       "errors": [
-        {"field": "account", "message": "ACCOUNT_NOT_FOUND"}
+        {"field": "account", "message": "NOT_FOUND"}
       ]
     }
 
@@ -219,8 +223,8 @@ Visibility: Public
 
     {
       "errors": [
-        {"field": "credentials", "message": "CREDENTIALS_FAILED"},
-        {"field": "account", "message": "ACCOUNT_LOCKED"}
+        {"field": "credentials", "message": "FAILED"},
+        {"field": "account", "message": "LOCKED"}
       ]
     }
 
@@ -322,15 +326,15 @@ Visibility: Public
 
     {
       "errors": [
-        {"field": "password", "message": "PASSSWORD_MISSING"},
-        {"field": "password", "message": "PASSWORD_INSECURE"},
-        {"field": "token", "message": "TOKEN_INVALID_OR_EXPIRED"},
-        {"field": "account", "message": "ACCOUNT_NOT_FOUND"},
-        {"field": "account", "message": "ACCOUNT_LOCKED"}
+        {"field": "password", "message": "MISSING"},
+        {"field": "password", "message": "INSECURE"},
+        {"field": "token", "message": "INVALID_OR_EXPIRED"},
+        {"field": "account", "message": "NOT_FOUND"},
+        {"field": "account", "message": "LOCKED"}
       ]
     }
 
-Note that `ACCOUNT_NOT_FOUND` may happen if the account is archived after sending a reset token.
+Note that `NOT_FOUND` may happen if the account is archived after sending a reset token.
 
 ## Service Configuration
 
