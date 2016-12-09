@@ -1,16 +1,18 @@
 # `AUTHN_URL`
 
-_REQUIRED_
-
-_TYPE_: URL
+|           |    |
+| --------- | --- |
+| Required? | Yes |
+| Type | URL |
 
 This specifies the base URL of the AuthN service. It will be embedded in all issued JWTs as the `iss`. Clients will depend on this information to find and fetch the service's public key when verifying JWTs.
 
 # `APP_DOMAINS`
 
-_REQUIRED_
-
-_TYPE_: comma-delimited list of domains
+|           |    |
+| --------- | --- |
+| Required? | Yes |
+| Type | comma-delimited list of domains |
 
 Any domain listed in this variable will be trusted for three things:
 
@@ -20,7 +22,9 @@ Any domain listed in this variable will be trusted for three things:
 
 # `RSA_PUBLIC_KEY`
 
-_REQUIRED_
+|           |    |
+| --------- | --- |
+| Required? | Yes |
 
 The public key must be in PEM format. If you've run `ssh-keygen -N '' -f keratin-authn-rsa`, then you can get the PEM public key by copying the entire output of `ssh-keygen -e -m pem -f keratin-authn-rsa`.
 
@@ -28,7 +32,9 @@ Some systems (e.g. Heroku) make it easy to add multi-line environment variables.
 
 # `RSA_PRIVATE_KEY`
 
-_REQUIRED_
+|           |    |
+| --------- | --- |
+| Required? | Yes |
 
 The private key must be in PEM format, with no passphrase. If you've run `ssh-keygen -N '' -f keratin-authn-rsa`, then you can get the PEM private key by copying the entire output of `cat keratin-authn-rsa`.
 
@@ -36,8 +42,11 @@ Some systems (e.g. Heroku) make it easy to add multi-line environment variables.
 
 # `ACCESS_TOKEN_TTL`
 
-_TYPE_: integer (seconds)
-_DEFAULT_: `3600` (1 hour)
+|           |    |
+| --------- | --- |
+| Required? | No |
+| Default | `3600` (1 hour) |
+| Type | integer (seconds) |
 
 This setting controls how long the access tokens (aka application sessions) will live. This is an important precaution because it allows the AuthN server to revoke sessions (e.g. on logout) with confidence that any related access tokens will expire soon and have limited damage potential.
 
@@ -45,8 +54,11 @@ Worried about short sessions? Applications can and should implement a periodic r
 
 # `REFRESH_TOKEN_TTL`
 
-_TYPE_: integer (seconds)
-_DEFAULT_: `31557600` (~1 year)
+|           |    |
+| --------- | --- |
+| Required? | No |
+| Default | `31557600` (~1 year) |
+| Type | integer (seconds) |
 
 This setting controls how long a refresh token will remain alive after their last activity. Refresh tokens are currently `touch`'d when generated and when used to create another access token.
 
