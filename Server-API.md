@@ -6,20 +6,20 @@ Updated to: [v0.1.0](https://github.com/keratin/authn/tree/v0.1.0)
   * Accounts
     * [Signup](#signup)
     * [Username Availability](#username-availability)
-    * [Lock Account](lock-account)
-    * [Unlock Account](unlock-account)
-    * [Archive Account](archive-account)
+    * [Lock Account](#lock-account)
+    * [Unlock Account](#unlock-account)
+    * [Archive Account](#archive-account)
   * Sessions
-    * [Login](login)
-    * [Refresh Session](refresh-session)
-    * [Logout](logout)
+    * [Login](#login)
+    * [Refresh Session](#refresh-session)
+    * [Logout](#logout)
   * Passwords
-    * [Request Password Reset](request-password-reset)
-    * [Change Password](change-password)
+    * [Request Password Reset](#request-password-reset)
+    * [Change Password](#change-password)
   * Other
-    * [Service Configuration](service-configuration)
-    * [JSON Web Keys](json-web-keys)
-    * [Service Stats](service-stats)
+    * [Service Configuration](#service-configuration)
+    * [JSON Web Keys](#json-web-keys)
+    * [Service Stats](#service-stats)
 
 # Visibility
 
