@@ -1,8 +1,9 @@
 # Table of Contents
 
-* Core Settings: [`AUTHN_URL`](#authn_url) • [`APP_DOMAINS`](#app_domains) • [`RSA_PUBLIC_KEY`](#rsa_public_key) • [`RSA_PRIVATE_KEY`](#rsa_private_key) • [`HTTP_AUTH_USERNAME`](#http_auth_username) • [`HTTP_AUTH_PASSWORD`](#http_auth_password)
+
+* Core Settings: [`AUTHN_URL`](#authn_url) • [`APP_DOMAINS`](#app_domains) • [`RSA_PUBLIC_KEY`](#rsa_public_key) • [`RSA_PRIVATE_KEY`](#rsa_private_key) • [`HTTP_AUTH_USERNAME`](#http_auth_username) • [`HTTP_AUTH_PASSWORD`](#http_auth_password) • [`SECRET_KEY_BASE`](#secret_key_base)
 * Sessions:
-[`ACCESS_TOKEN_TTL`](#access_token_ttl) • [`REFRESH_TOKEN_TTL`](#refresh_token_ttl)
+[`ACCESS_TOKEN_TTL`](#access_token_ttl) • [`REFRESH_TOKEN_TTL`](#refresh_token_ttl) • [`SESSION_KEY_SALT`](#session_key_salt)
 * Username Policy: [`PASSWORD_POLICY_SCORE`](#password_policy_score)
 * Password Policy: [`BCRYPT_COST`](#bcrypt_cost)
 * Password Resets: [`APP_PASSWORD_RESET_URL`](#app_password_reset_url) • [`PASSWORD_RESET_TOKEN_TTL`](#password_reset_token_ttl)
@@ -72,6 +73,17 @@ Any access to private AuthN endpoints must use HTTP Basic Auth, with this userna
 
 Any access to private AuthN endpoints must use HTTP Basic Auth, with this password.
 
+## `SECRET_KEY_BASE`
+
+|           |    |
+| --------- | --- |
+| Required? | Yes |
+| Value | string |
+
+Any HMAC keys used by AuthN will be derived from this base value. Currently this only includes the key used to securely sign sessions maintained with the AuthN service.
+
+This value is commonly a 64-byte string, and can be generated with `SecureRandom.hex(64)` or `bin/rake secret`. Some deployment systems (e.g. Heroku) can provision it automatically.
+
 # Sessions
 
 ## `ACCESS_TOKEN_TTL`
@@ -97,6 +109,16 @@ Worried about short sessions? Applications can and should implement a periodic r
 This setting controls how long a refresh token will remain alive after their last activity. Refresh tokens are currently `touch`'d when generated and when used to create another access token.
 
 This is important to prevent the kind of bloated data storage that might arise from heavy usage over a number of years when users close their windows rather than log out.
+
+## `SESSION_KEY_SALT`
+
+|           |    |
+| --------- | --- |
+| Required? | No |
+| Value | string |
+| Default | `session-key-salt` |
+
+This salt is added to `SECRET_KEY_BASE` and used to derive the session key. Customizing this value can provide extra defense against brute-force attacks on AuthN's HMAC signatures, but is not required because the work factor involved in a brute-force attack already involves 20k rounds of SHA-256 per guess.
 
 # Username Policy
 
