@@ -82,7 +82,7 @@ Any access to private AuthN endpoints must use HTTP Basic Auth, with this passwo
 
 Any HMAC keys used by AuthN will be derived from this base value. Currently this only includes the key used to securely sign sessions maintained with the AuthN service.
 
-This value is commonly a 64-byte string, and can be generated with `SecureRandom.hex(64)` or `bin/rake secret`. Some deployment systems (e.g. Heroku) can provision it automatically.
+This value is commonly a 64-byte string, and can be generated with [`SecureRandom.hex(64)`](http://ruby-doc.org/stdlib-2.3.3/libdoc/securerandom/rdoc/Random/Formatter.html#method-i-hex) or `bin/rake secret`. Some deployment systems (e.g. Heroku) can provision it automatically.
 
 # Sessions
 
@@ -118,7 +118,7 @@ This is important to prevent the kind of bloated data storage that might arise f
 | Value | string |
 | Default | `session-key-salt` |
 
-This salt is added to `SECRET_KEY_BASE` and used to derive the session key. Customizing this value can provide extra defense against brute-force attacks on AuthN's HMAC signatures, but is not required because the work factor involved in a brute-force attack already involves 20k rounds of SHA-256 per guess.
+This salt is added to [`SECRET_KEY_BASE`](#secret_key_base) and used to derive the session key. Customizing this value can provide extra defense against brute-force attacks on AuthN's HMAC signatures, but is not required because the work factor involved in a brute-force attack already involves 20k rounds of SHA-256 per guess.
 
 # Username Policy
 
