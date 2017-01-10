@@ -4,7 +4,7 @@
 * Core Settings: [`AUTHN_URL`](#authn_url) • [`APP_DOMAINS`](#app_domains) • [`RSA_PUBLIC_KEY`](#rsa_public_key) • [`RSA_PRIVATE_KEY`](#rsa_private_key) • [`HTTP_AUTH_USERNAME`](#http_auth_username) • [`HTTP_AUTH_PASSWORD`](#http_auth_password) • [`SECRET_KEY_BASE`](#secret_key_base)
 * Sessions:
 [`ACCESS_TOKEN_TTL`](#access_token_ttl) • [`REFRESH_TOKEN_TTL`](#refresh_token_ttl) • [`SESSION_KEY_SALT`](#session_key_salt)
-* Username Policy: [`USERNAME_IS_EMAIL`](#username_is_email)
+* Username Policy: [`USERNAME_IS_EMAIL`](#username_is_email) • [`EMAIL_USERNAME_DOMAINS`](#email_username_domains)
 * Password Policy: [`PASSWORD_POLICY_SCORE`](#password_policy_score) • [`BCRYPT_COST`](#bcrypt_cost)
 * Password Resets: [`APP_PASSWORD_RESET_URL`](#app_password_reset_url) • [`PASSWORD_RESET_TOKEN_TTL`](#password_reset_token_ttl)
 * Stats: [`TIME_ZONE`](#time_zone) • [`DAILY_ACTIVES_RETENTION`](#daily_actives_retention) • [`WEEKLY_ACTIVES_RETENTION`](#weekly_actives_retention)
@@ -127,10 +127,20 @@ This salt is added to [`SECRET_KEY_BASE`](#secret_key_base) and used to derive t
 |           |    |
 | --------- | --- |
 | Required? | No |
-| Value | boolean (`/^t|true|yes$/i`)
+| Value | boolean (`/^t|true|yes$/i`) |
 | Default | `false` |
 
 If you ask users to sign up with an email address, enable this so that AuthN can validate properly.
+
+## `EMAIL_USERNAME_DOMAINS`
+
+|           |    |
+| --------- | --- |
+| Required? | No |
+| Value | comma-delimited list of domains |
+| Default | nil |
+
+If you need to restrict account creation to specific email domains, declare the domains here. Note that your application is still responsible for verifying email ownership.
 
 # Password Policy
 
