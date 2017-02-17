@@ -151,12 +151,14 @@ If you need to restrict account creation to specific email domains, declare the 
 |           |    |
 | --------- | --- |
 | Required? | No |
-| Value | * 0 - too guessable
+| Value | 0 - 5 |
+| Default | 2 |
+
+* 0 - too guessable
 * 1 - very guessable
 * 2 - somewhat guessable
 * 3 - safely unguessable
-* 4 - very unguessable |
-| Default | 2 |
+* 4 - very unguessable
 
 Password complexity is calculated by estimating how many guesses it would take a smart attacker armed with a dictionary, simple transformations like L337, and spatial walks across the QWERTY keyboard. The specific algorithm used is [zxcvbn](https://blogs.dropbox.com/tech/2012/04/zxcvbn-realistic-password-strength-estimation/), which has a JavaScript implementation if you'd like to provide real-time user feedback on password fields.
 
